@@ -1,4 +1,4 @@
-# Placeholder
+# Ippo
 
 An immersion-learning player for Japanese: watch with subtitles, click words, build a word bank, review flashcards and kanji, and practise speaking. It is a plain static site (HTML, CSS and JavaScript). There is no build step and no server code.
 
