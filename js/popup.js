@@ -23,3 +23,4 @@ dlg.oninput=e=>{if(e.target.id==='mi'){st(D.kind)[D.key].m=e.target.value;save()
 dlg.onclose=()=>Core.emit();
 document.addEventListener('click',e=>{const t=e.target.closest('[data-k][data-kind],.w');if(!t||dlg.contains(t))return;
  if(t.classList.contains('w')){$('#v').pause();if(document.fullscreenElement)document.exitFullscreen();openItem('w',t.dataset.k,Core.cues[Watch.cur]?.t,Core.cues[Watch.cur]?.en)}else openItem(t.dataset.kind,t.dataset.k,'')});
+document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target instanceof Element&&e.target.matches('.w')){e.preventDefault();e.target.click()}});
