@@ -71,6 +71,17 @@ tbody tr:hover, tr[data-k]:hover { background: #fbf7f3; cursor: pointer; }
 .tag { display: inline-flex; padding: 4px 9px; color: var(--muted); background: var(--surface-soft); border-radius: 999px; font-size: 12px; }
 .tag.l0, .tag.l1 { color: #a33136; background: var(--secondary-soft); }
 .jp { font-family: 'Noto Sans JP', sans-serif; }
+.seas { margin-top: 16px; padding: 16px 18px; background: #faf9f5; border: 1px solid var(--line); border-radius: 16px; }
+.sh { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 8px; padding-bottom: 10px; border-bottom: 1px solid var(--line); }
+.sh > b { color: var(--primary); font-size: 15px; }
+.ep { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.ep:last-child { border-bottom: 0; }
+.ep > .sub:first-child { min-width: 22px; color: var(--muted); font-size: 12px; text-align: center; }
+.ep .t { flex: 1 1 280px; min-width: 180px; font-weight: 600; line-height: 1.45; }
+.ep .langs { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.ep .langs > span:not(.sub) { padding: 5px 9px; color: var(--primary); background: #e9eee9; border-radius: 999px; font-size: 12px; }
+.ep .langs [lang="ja"] { font-family: 'Noto Sans JP', sans-serif; }
+.ep .mini { min-height: 36px; padding: 7px 11px; }
 .stage { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(240px, .75fr); gap: 16px; }
 .frame { min-width: 0; overflow: hidden; background: #171a17; border-radius: 16px; }
 .vbox { position: relative; min-height: 300px; display: grid; place-items: center; }
