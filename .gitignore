@@ -1,0 +1,15 @@
+node_modules/
+.vercel/
+.DS_Store
+*.log
+# Never commit episodes or subtitle files (copyright, and they are large)
+*.mkv
+*.mp4
+*.m4v
+*.webm
+*.avi
+*.mov
+*.srt
+*.ass
+*.ssa
+*.vtt
