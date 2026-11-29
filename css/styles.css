@@ -26,6 +26,8 @@ button:hover, .btn:hover { border-color: #c7c2b8; background: #fff; box-shadow: 
 button:focus-visible, .btn:focus-within, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px solid rgba(200,61,66,.3); outline-offset: 2px; }
 button.pri, .pri { color: #fff; background: var(--primary); border-color: var(--primary); font-weight: 700; }
 button.pri:hover, .pri:hover { color: #fff; background: var(--primary-hover); border-color: var(--primary-hover); }
+button:disabled { opacity: .52; cursor: not-allowed; }
+button:disabled:hover { box-shadow: none; transform: none; }
 button.on, .pill.on, .sw.on, .lvs button.on { color: #9e282f; background: var(--secondary-soft); border-color: #e8aaa4; }
 .top { width: min(1200px, calc(100% - 40px)); margin: 0 auto; min-height: 96px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
 .logo { color: var(--primary); font-size: clamp(25px, 4vw, 34px); font-weight: 700; letter-spacing: -.055em; }
@@ -96,6 +98,12 @@ video { display: block; width: 100%; max-height: 72vh; background: #171a17; }
 .card { max-width: 620px; margin: 24px auto; padding: clamp(24px, 5vw, 48px); text-align: center; background: #f8f6f0; border: 1px solid var(--line); border-radius: 20px; }
 .big { margin: 12px 0; color: var(--primary); font-family: 'Noto Sans JP', sans-serif; font-size: clamp(56px, 12vw, 100px); text-align: center; }
 dialog { width: min(560px, calc(100% - 32px)); max-height: 85vh; padding: 26px; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 20px; box-shadow: 0 24px 80px rgba(0,0,0,.2); }
+#terms { text-align: left; }
+#terms h2 { margin-top: 0; }
+.terms-copy p { color: var(--muted); line-height: 1.7; }
+.terms-accept { display: flex; align-items: flex-start; gap: 10px; margin-top: 20px; color: var(--ink); }
+.terms-accept input { width: 18px; height: 18px; margin: 2px 0 0; accent-color: var(--primary); }
+.w:focus-visible { outline: 3px solid rgba(200,61,66,.45); outline-offset: 2px; }
 dialog::backdrop { background: rgba(28,32,28,.5); backdrop-filter: blur(3px); }
 dialog input:not([type=file]):not([type=checkbox]) { width: 100%; margin: 14px 0; }
 .chk { display: flex; align-items: center; justify-content: flex-start; gap: 12px; padding: 10px 0; cursor: pointer; }
