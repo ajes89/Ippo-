@@ -1,9 +1,13 @@
 /* ---------- core ---------- */
 const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const LV=['New','Seen','Learning','Familiar','Known'];
-let S={w:{},k:{},ls:{u:0,p:0,m:0},sp:{n:0,sum:0},off:[],und:{}};
-try{S=Object.assign(S,JSON.parse(localStorage.getItem(STORE_KEY)||'null')||{})}catch(e){}
-const save=()=>{try{localStorage.setItem(STORE_KEY,JSON.stringify(S))}catch(e){}};
+const freshState=()=>({w:{},k:{},ls:{u:0,p:0,m:0},sp:{n:0,sum:0},off:[],und:{}});
+let S=freshState(),localUserId=null,stateStorageKey=STORE_KEY;
+try{S=Object.assign(S,JSON.parse(localStorage.getItem(stateStorageKey)||'null')||{})}catch(e){}
+const save=()=>{try{localStorage.setItem(stateStorageKey,JSON.stringify(S))}catch(e){}};
+function setLocalAccountUser(userId){const nextId=typeof userId==='string'&&userId?userId:null;if(nextId===localUserId)return;try{localStorage.setItem(stateStorageKey,JSON.stringify(S));if(!localUserId&&nextId){const nextKey=STORE_KEY+':user:'+encodeURIComponent(nextId),seedKey=STORE_KEY+':account-seeded';if(localStorage.getItem(nextKey)===null){if(localStorage.getItem(seedKey)!=='1'){const anonymous=localStorage.getItem(STORE_KEY);localStorage.setItem(nextKey,anonymous||JSON.stringify(freshState()));localStorage.setItem(seedKey,'1')}else localStorage.setItem(nextKey,JSON.stringify(freshState()))}localStorage.removeItem(STORE_KEY)}localUserId=nextId;stateStorageKey=nextId?STORE_KEY+':user:'+encodeURIComponent(nextId):STORE_KEY;S=Object.assign(freshState(),JSON.parse(localStorage.getItem(stateStorageKey)||'null')||{})}catch(e){}Core.emit()}
+window.addEventListener('learner-auth-change',e=>setLocalAccountUser(e.detail?.user?.id||null));
+window.addEventListener('legacy-ready',()=>setLocalAccountUser(window.__ippoUser?.id||null));
 const st=k=>k==='w'?S.w:S.k,lvOf=(k,x)=>st(k)[x]?.lv||0;
 const Core={cues:[],words:new Map(),kanji:new Map(),off:0,mods:[],reg(m){this.mods.push(m)},
  emit(){save();meters();this.mods.forEach(m=>m.refresh&&m.refresh())}};

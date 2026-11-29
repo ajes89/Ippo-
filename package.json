@@ -1,10 +1,27 @@
 {
-  "name": "placeholder",
-  "version": "0.1.0",
+  "name": "ippo-immersion",
+  "version": "0.2.0",
   "private": true,
-  "description": "Immersion learning player (static site, no build step).",
+  "description": "Japanese immersion learning with anime-specific progress.",
   "scripts": {
-    "dev": "npx --yes serve . -l 3000",
-    "check": "node scripts/check.js"
+    "dev": "next dev --hostname 0.0.0.0",
+    "build": "next build",
+    "start": "next start --hostname 0.0.0.0",
+    "check": "tsc --noEmit"
+  },
+  "dependencies": {
+    "better-auth": "^1.7.29",
+    "drizzle-orm": "^0.45.4",
+    "next": "^16.4.6",
+    "pg": "^8.23.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "@types/pg": "^8.23.1",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "typescript": "^7.0.2"
   }
 }

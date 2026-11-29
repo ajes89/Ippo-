@@ -98,9 +98,9 @@ video { display: block; width: 100%; max-height: 72vh; background: #171a17; }
 .card { max-width: 620px; margin: 24px auto; padding: clamp(24px, 5vw, 48px); text-align: center; background: #f8f6f0; border: 1px solid var(--line); border-radius: 20px; }
 .big { margin: 12px 0; color: var(--primary); font-family: 'Noto Sans JP', sans-serif; font-size: clamp(56px, 12vw, 100px); text-align: center; }
 dialog { width: min(560px, calc(100% - 32px)); max-height: 85vh; padding: 26px; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 20px; box-shadow: 0 24px 80px rgba(0,0,0,.2); }
-#terms { text-align: left; }
-#terms h2 { margin-top: 0; }
-.terms-copy p { color: var(--muted); line-height: 1.7; }
+#terms { width: min(640px, calc(100% - 32px)); overflow-y: auto; text-align: left; }
+#terms h2 { margin: 0 0 12px; }
+.terms-copy p { margin: 11px 0; color: var(--muted); font-size: 13px; line-height: 1.55; }
 .terms-accept { display: flex; align-items: flex-start; gap: 10px; margin-top: 20px; color: var(--ink); }
 .terms-accept input { width: 18px; height: 18px; margin: 2px 0 0; accent-color: var(--primary); }
 .w:focus-visible { outline: 3px solid rgba(200,61,66,.45); outline-offset: 2px; }
@@ -127,4 +127,87 @@ dialog input:not([type=file]):not([type=checkbox]) { width: 100%; margin: 14px 0
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+}
+
+.account-wrap { display: flex; align-items: center; flex: 0 0 auto; }
+.account-trigger { max-width: 210px; overflow: hidden; color: var(--primary); border-color: #d7ded8; font-weight: 700; text-overflow: ellipsis; white-space: nowrap; }
+.account-dialog { width: min(500px, calc(100% - 28px)); padding: clamp(22px, 5vw, 34px); }
+.account-heading, .profile-shelf-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; }
+.account-heading h2, .profile-shelf-head h3 { margin: 4px 0 8px; }
+.account-heading .sub { max-width: 360px; margin: 0; line-height: 1.6; }
+.eyebrow { margin: 0 0 6px; color: var(--secondary); font-size: 10px; font-weight: 700; letter-spacing: .16em; }
+.icon-button { min-width: 38px; min-height: 38px; padding: 4px; font-size: 23px; line-height: 1; }
+.account-form { margin-top: 22px; }
+.account-form label { display: grid; gap: 7px; margin: 14px 0; color: var(--ink); font-size: 13px; font-weight: 600; }
+.account-form input { width: 100%; }
+.account-submit { width: 100%; margin-top: 6px; }
+.account-switch { margin: 18px 0 0; color: var(--muted); font-size: 13px; text-align: center; }
+.text-button { min-height: auto; padding: 0; color: #a12b33; background: transparent; border: 0; font-size: inherit; font-weight: 700; }
+.text-button:hover { color: var(--primary); background: transparent; box-shadow: none; transform: none; }
+.account-message { padding: 10px 12px; color: #8f2930; background: var(--secondary-soft); border-radius: 10px; font-size: 13px; }
+.account-signed-in { display: flex; align-items: center; gap: 12px; margin-top: 24px; padding: 16px; background: var(--surface-soft); border: 1px solid var(--line); border-radius: 14px; }
+.account-avatar { width: 42px; height: 42px; display: grid; place-items: center; flex: 0 0 auto; color: #fff; background: var(--secondary); border-radius: 50%; font-weight: 700; }
+.account-identity { min-width: 0; flex: 1; display: grid; gap: 3px; }
+.account-identity strong, .account-identity span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.account-identity span { color: var(--muted); font-size: 12px; }
+.anime-indexer { margin-bottom: 22px; padding: clamp(18px, 3vw, 26px); background: linear-gradient(135deg, #f8f2ec, #f4eee7 54%, #f5e9e6); border: 1px solid #eadfd6; border-radius: 18px; }
+.anime-index-copy { max-width: 670px; }
+.anime-index-copy h2 { margin: 0 0 6px; font-size: clamp(22px, 3vw, 28px); }
+.anime-index-copy > p:last-child { margin: 0; color: var(--muted); line-height: 1.6; }
+.anime-search-form { display: flex; gap: 9px; margin-top: 18px; }
+.anime-search-form input { min-width: 0; flex: 1; background: var(--surface); }
+.anime-search-status { min-height: 20px; margin: 11px 0 0; color: var(--muted); font-size: 12px; }
+.anime-source { margin: 14px 0 0; color: var(--muted); font-size: 10px; }
+.anime-results { display: grid; gap: 9px; margin-top: 14px; }
+.anime-result { min-width: 0; display: flex; align-items: center; gap: 14px; padding: 10px; background: rgba(255,254,250,.86); border: 1px solid rgba(231,227,218,.9); border-radius: 13px; }
+.anime-result > img, .anime-result > .cover-placeholder { width: 48px; height: 64px; flex: 0 0 auto; object-fit: cover; border-radius: 7px; }
+.anime-result-copy { min-width: 0; flex: 1; }
+.anime-result-copy h3 { margin: 0 0 3px; overflow: hidden; font-size: 14px; text-overflow: ellipsis; white-space: nowrap; }
+.anime-result-copy p { margin: 2px 0; font-size: 11px; }
+.anime-pick { flex: 0 0 auto; }
+.cover-placeholder { display: grid; place-items: center; color: #a12b33; background: var(--secondary-soft); font-size: 10px; font-weight: 700; letter-spacing: .1em; }
+.anime-profile { display: flex; gap: 20px; margin: 4px 0 18px; padding: 18px; background: #fbf9f5; border: 1px solid var(--line); border-radius: 16px; }
+.anime-profile-cover { width: 92px; flex: 0 0 auto; }
+.anime-profile-cover img { display: block; width: 100%; aspect-ratio: 2 / 3; object-fit: cover; border-radius: 10px; box-shadow: 0 6px 18px rgba(43,41,33,.12); }
+.anime-profile-info { min-width: 0; flex: 1; }
+.anime-profile-info h3 { margin: 3px 0 4px; font-size: 20px; }
+.anime-japanese-title { margin: 0 0 14px; color: var(--muted); font-size: 13px; }
+.anime-progress-line { display: flex; justify-content: space-between; gap: 12px; margin-top: 16px; color: var(--muted); font-size: 12px; }
+.anime-progress-line span:first-child { color: var(--primary); font-weight: 700; }
+progress { width: 100%; height: 7px; display: block; overflow: hidden; appearance: none; border: 0; border-radius: 99px; background: #e7e3da; }
+progress::-webkit-progress-bar { background: #e7e3da; border-radius: 99px; }
+progress::-webkit-progress-value { background: var(--secondary); border-radius: 99px; }
+progress::-moz-progress-bar { background: var(--secondary); border-radius: 99px; }
+.anime-profile-info > progress { margin-top: 8px; }
+.anime-profile-info > .sub { margin: 8px 0 0; font-size: 11px; }
+.account-callout, .profile-shelf { margin-top: 24px; padding: 20px; background: #f8f6f1; border: 1px solid var(--line); border-radius: 16px; }
+.account-callout { display: flex; align-items: flex-start; gap: 14px; }
+.account-callout-mark { width: 34px; height: 34px; display: grid; place-items: center; flex: 0 0 auto; color: #9e282f; background: var(--secondary-soft); border-radius: 50%; font-size: 18px; }
+.account-callout h3, .profile-shelf h3 { margin: 0 0 6px; font-size: 17px; }
+.account-callout p, .profile-shelf > .sub { max-width: 610px; margin: 0; color: var(--muted); font-size: 13px; line-height: 1.6; }
+.profile-shelf { margin-top: 26px; }
+.profile-count { padding: 6px 10px; color: #9e282f; background: var(--secondary-soft); border-radius: 999px; font-size: 11px; font-weight: 700; white-space: nowrap; }
+.profile-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; margin-top: 16px; }
+.profile-card { min-width: 0; display: flex; overflow: hidden; background: var(--surface); border: 1px solid var(--line); border-radius: 13px; }
+.profile-card > img, .profile-card > .cover-placeholder { width: 82px; min-height: 124px; flex: 0 0 auto; object-fit: cover; }
+.profile-card-body { min-width: 0; flex: 1; padding: 12px; }
+.profile-card-body h4 { margin: 0 0 8px; color: var(--primary); font-size: 13px; line-height: 1.35; }
+.profile-card-body p { margin: 5px 0 8px; color: var(--muted); font-size: 11px; }
+.profile-card-body p strong { color: var(--primary); }
+.profile-card-body .mini { min-height: 32px; margin: 10px 5px 0 0; padding: 6px 9px; font-size: 11px; }
+.profile-card-body .remove-profile { color: #9e282f; }
+.legacy-error { width: min(1200px, calc(100% - 40px)); margin: 0 auto 14px; padding: 12px 16px; color: #8f2930; background: var(--secondary-soft); border-radius: 12px; }
+@media (max-width: 760px) {
+  .top { align-items: center; flex-direction: row; flex-wrap: wrap; justify-content: space-between; gap: 8px; }
+  .top .meters { order: 3; width: 100%; }
+  .account-trigger { max-width: 140px; min-height: 36px; padding: 7px 10px; font-size: 12px; }
+  .anime-search-form { align-items: stretch; flex-direction: column; }
+  .anime-result { align-items: flex-start; flex-wrap: wrap; gap: 10px; }
+  .anime-result-copy { flex-basis: calc(100% - 62px); }
+  .anime-pick { margin-left: 58px; }
+  .anime-profile { gap: 14px; padding: 14px; }
+  .anime-profile-cover { width: 70px; }
+  .anime-profile-info h3 { font-size: 17px; }
+  .anime-progress-line { flex-direction: column; gap: 3px; }
+  .profile-grid { grid-template-columns: 1fr; }
 }
