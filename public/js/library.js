@@ -44,7 +44,7 @@ const Library={id:'library',name:'Library',sel:null,searchResults:[],searchMessa
     else if(a==='rs'){const n=prompt('Rename show',s.name);if(n&&n.trim()){s.name=n.trim();if(!s.anime)this.searchAnime(s.name,s.id,true)}}
     else if(a==='as'){const n=prompt('Season folder name','Season '+(s.seasons.length+1));if(n&&n.trim())s.seasons.push({id:uid(),name:n.trim(),eps:[]})}
     else if(a==='ds'){if(confirm('Remove "'+s.name+'" from the library? Your original files are not deleted.')){s.seasons.forEach(q=>forgetEpisodeMedia(q.eps));D.shows=D.shows.filter(x=>x!==s);this.sel=D.shows[0]&&D.shows[0].id}}
-    else if(a==='ae'){const added=await makeEps(await pick(true));se.eps.push(...added);Lib.save();this.draw();if(this.accountUser)await Promise.all(added.map(ep=>this.uploadVideo(ep)))}
+    else if(a==='ae'){const added=await makeEps(await pick(true));se.eps.push(...added);Lib.save();this.draw();if(this.accountUser)for(const episode of added)await this.uploadVideo(episode)}
     else if(a==='cloud-refresh')await this.loadCloudVideos();
     else if(a==='cloud-upload-existing'){const pending=Lib.d.shows.flatMap(show=>show.seasons.flatMap(season=>season.eps)).filter(ep=>!ep.cloudPath);for(const episode of pending)await this.uploadVideo(episode)}
     else if(a==='cloud-import')await this.importCloudVideo(b.dataset.path);
@@ -80,7 +80,7 @@ const Library={id:'library',name:'Library',sel:null,searchResults:[],searchMessa
   for await(const[n,h]of root.entries()){if(h.kind==='file'){if(VEXT.test(n)||SEXT.test(n))rf.push(h)}else dirs.push(h)}
   for(const d of dirs.sort((a,b)=>nat(a.name,b.name))){const fs=await collect(d);if(fs.some(f=>VEXT.test(f.name)))show.seasons.push({id:uid(),name:d.name,eps:await makeEps(fs)});else rf.push(...fs)}
   if(rf.some(f=>VEXT.test(f.name)))show.seasons.unshift({id:uid(),name:'Season 1',eps:await makeEps(rf)});
-  if(!show.seasons.length)return alert('No video files were found in that folder.');Lib.d.shows.push(show);this.sel=show.id;Lib.save();this.draw();if(this.accountUser)await Promise.all(show.seasons.flatMap(season=>season.eps).map(ep=>this.uploadVideo(ep)));this.searchAnime(root.name,show.id,true)},
+  if(!show.seasons.length)return alert('No video files were found in that folder.');Lib.d.shows.push(show);this.sel=show.id;Lib.save();this.draw();if(this.accountUser)for(const episode of show.seasons.flatMap(season=>season.eps))await this.uploadVideo(episode);this.searchAnime(root.name,show.id,true)},
  async play(sid,seid,eid){const{ep}=Lib.find(sid,seid,eid);if(!ep)return;
   try{let file=await MediaVault.get(ep.mediaKey);if(!file){const h=ep.vid;if(await h.queryPermission({mode:'read'})!=='granted'&&await h.requestPermission({mode:'read'})!=='granted')return alert('Permission to read the video was not granted.');file=await h.getFile()}
    Watch.loadEpisode({sid,seid,eid},file);document.querySelector('#tabs [data-t=watch]').click()}
