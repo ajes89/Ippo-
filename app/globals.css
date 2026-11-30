@@ -189,6 +189,9 @@ progress::-moz-progress-bar { background: var(--secondary); border-radius: 99px;
 .profile-count { padding: 6px 10px; color: #9e282f; background: var(--secondary-soft); border-radius: 999px; font-size: 11px; font-weight: 700; white-space: nowrap; }
 .cloud-video-shelf { background: #f6f3ed; }
 .cloud-video-shelf > .sub { margin-top: 4px; }
+.cloud-upload-indicator { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 10px; margin-top: 10px; }
+.cloud-upload-progress { margin: 0; }
+.cloud-upload-indicator span { min-width: 3ch; color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; text-align: right; }
 .cloud-video-actions { display: flex; justify-content: flex-end; margin-top: 10px; }
 .cloud-video-list { display: grid; gap: 8px; margin-top: 14px; }
 .cloud-video-row { min-width: 0; display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 12px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
