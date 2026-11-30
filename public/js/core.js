@@ -16,7 +16,7 @@ const TAG=/[（(]([^）)]{1,14})[）)]/g;
 const tokens=t=>{const R=[...t.matchAll(TAG)].map(m=>({a:m.index,b:m.index+m[0].length,n:m[1]})),whole=/^\s*[（(][^）)]*[）)]\s*$/.test(t);
  return[...seg.segment(t)].map(x=>{const r=whole?null:R.find(r=>x.index>=r.a&&x.index<r.b);return{s:x.segment,w:x.isWordLike&&JP.test(x.segment)&&!H1.test(x.segment)&&!r,r:r||null,sfx:whole}})};
 const hue=n=>[...n].reduce((h,ch)=>(h*31+ch.charCodeAt(0))%360,7);
-function capHTML(c){let last=null;const inner=c.k.map(x=>{if(x.r){if(x.r===last)return'';last=x.r;return`<span class="spk" style="--h:${hue(x.r.n)}">${esc(x.r.n)}</span> `}
+function capHTML(c){let last=null;const inner=c.k.map(x=>{if(x.r){if(x.r===last)return'';last=x.r;return`<span class="spk w l${lvOf('w',x.r.n)}" role="button" tabindex="0" aria-label="Look up ${esc(x.r.n)}" data-k="${esc(x.r.n)}" style="--h:${hue(x.r.n)}">${esc(x.r.n)}</span> `}
  return x.w?`<span class="w l${lvOf('w',x.s)}" role="button" tabindex="0" aria-label="Look up ${esc(x.s)}" data-k="${esc(x.s)}">${esc(x.s)}</span>`:esc(x.s)}).join('');return c.k.length&&c.k[0].sfx?`<span class="sfx">${inner}</span>`:inner}
 const clean=t=>t.replace(/\{[^}]*\}/g,'').replace(/([\u4e00-\u9fff々]+)\([\u3040-\u30ffー・]+\)/g,'$1').replace(/<[^>]+>/g,'').replace(/\\N/gi,' ').replace(/\s+/g,' ').trim();
 const tm=s=>{const m=s.match(/(?:(\d+):)?(\d+):(\d+)[.,](\d+)/);return m?(+(m[1]||0))*3600+ +m[2]*60+ +m[3]+ +('0.'+m[4]):0};
