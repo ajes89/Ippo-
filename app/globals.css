@@ -84,11 +84,14 @@ tbody tr:hover, tr[data-k]:hover { background: #fbf7f3; cursor: pointer; }
 .ep .langs > span:not(.sub) { padding: 5px 9px; color: var(--primary); background: #e9eee9; border-radius: 999px; font-size: 12px; }
 .ep .langs [lang="ja"] { font-family: 'Noto Sans JP', sans-serif; }
 .ep .mini { min-height: 36px; padding: 7px 11px; }
-.stage { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(240px, .75fr); gap: 16px; }
+.stage { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(240px, .75fr); align-items: start; gap: 16px; }
 .frame { min-width: 0; overflow: hidden; background: #171a17; border-radius: 16px; }
+.frame:fullscreen { width: 100vw; height: 100vh; height: 100dvh; display: flex; flex-direction: column; border-radius: 0; }
+.frame:fullscreen .vbox { min-height: 0; flex: 1; }
+.frame:fullscreen video { width: 100%; height: 100%; max-height: none; object-fit: contain; }
 .vbox { position: relative; min-height: 300px; display: grid; place-items: center; }
 #sk { position: absolute; z-index: 5; left: 50%; bottom: 14%; translate: -50% 0; white-space: nowrap; border-color: transparent; box-shadow: 0 4px 18px rgba(0,0,0,.3); }
-video { display: block; width: 100%; max-height: 72vh; background: #171a17; }
+video { display: block; width: 100%; max-height: 72vh; background: #171a17; object-fit: contain; }
 .cap { position: absolute; right: 5%; bottom: 8%; left: 5%; color: #fff; font-size: clamp(18px, 2.5vw, 30px); text-align: center; text-shadow: 0 2px 5px #000, 0 0 10px #000; }
 .cap .en, .ctx { color: #f6d8d6; }
 #tr { max-height: 65vh; margin: 0; padding: 8px; overflow: auto; list-style: none; background: #f6f4ee; border: 1px solid var(--line); border-radius: 14px; }
