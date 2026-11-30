@@ -27,7 +27,7 @@ export async function GET(request: Request) {
   const query = new URL(request.url).searchParams.get('q')?.trim().slice(0, 100) ?? ''
   if (query.length < 2) return Response.json({ error: 'Enter at least two characters.' }, { status: 400 })
 
-  const url = new URL('https://api.jikan.moe/v4/anime')
+  const url = new URL('https://api.tenrai.org/v1/anime')
   url.search = new URLSearchParams({ q: query, limit: '6', sfw: 'true' }).toString()
 
   try {
