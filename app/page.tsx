@@ -18,6 +18,9 @@ export default function HomePage() {
       <dialog id="set" aria-label="Study tool settings" />
       <dialog id="terms" aria-label="Terms of service" />
       <LegacyApp />
+      <footer className="site-footer">
+        <a href="/privacy">Privacy policy</a>
+      </footer>
     </>
   )
 }
