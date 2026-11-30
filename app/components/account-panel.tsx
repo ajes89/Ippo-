@@ -86,8 +86,8 @@ export function AccountPanel() {
             <h2 id="account-title">{session?.user ? 'Your account' : mode === 'sign-up' ? 'Create an account' : 'Welcome back'}</h2>
             <p className="sub">
               {session?.user
-                ? 'Your anime shelf and understood-word progress sync to your account.'
-                : 'Save your anime shelf and per-show vocabulary progress across devices.'}
+                ? 'Your anime shelf, learning progress, and private cloud videos stay linked to your account.'
+                : 'Sync your anime shelf and vocabulary progress, and privately store videos across devices.'}
             </p>
           </div>
           <button className="icon-button" type="button" aria-label="Close account dialog" onClick={() => setOpen(false)}>

@@ -49,15 +49,18 @@ export default function PrivacyPolicyPage() {
         <section aria-labelledby="media-title">
           <h2 id="media-title">Video and subtitle files</h2>
           <p>
-            In the current version, video and subtitle files you select are processed in your browser
-            and are not uploaded to Ippo’s servers. Browser-stored copies remain on that browser and
-            device; they do not automatically sync across devices. Browser storage can be cleared by
-            your browser or device, so keep your original files and backups.
+            Video files are stored in your browser on the device where you add them. If you are signed
+            in, videos you add to the library are also uploaded to private account storage; you can
+            upload previously saved videos from the cloud-video shelf. Private videos are scoped to your
+            account and are served only after the app verifies your sign-in. To use one on another
+            device, sign in and download it from the cloud-video shelf. You can delete cloud copies from
+            that shelf; deleting a cloud copy does not delete the original file or a copy already saved
+            in a browser. Subtitle files and library details remain in browser storage and do not
+            automatically sync. Keep your original files and backups.
           </p>
           <p>
-            A Google Drive connector is configured for the project, but the current app does not use it,
-            request access to your Drive, or upload files there. This policy will be updated before any
-            Google Drive storage feature is enabled.
+            Cloud video files are stored using Vercel Blob. The app does not request access to Google
+            Drive or upload files there.
           </p>
         </section>
 
