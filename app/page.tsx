@@ -1,4 +1,5 @@
 import { AccountPanel } from './components/account-panel'
+import { CloudVideoBridge } from './components/cloud-video-bridge'
 import { LegacyApp } from './components/legacy-app'
 
 export default function HomePage() {
@@ -9,6 +10,7 @@ export default function HomePage() {
         <div className="meters" id="mt" aria-label="Study progress" />
         <AccountPanel />
       </header>
+      <CloudVideoBridge />
       <p id="legacy-error" className="legacy-error" role="alert" hidden>
         The study tools could not load. Refresh the page to try again.
       </p>

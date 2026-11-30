@@ -187,6 +187,17 @@ progress::-moz-progress-bar { background: var(--secondary); border-radius: 99px;
 .account-callout p, .profile-shelf > .sub { max-width: 610px; margin: 0; color: var(--muted); font-size: 13px; line-height: 1.6; }
 .profile-shelf { margin-top: 26px; }
 .profile-count { padding: 6px 10px; color: #9e282f; background: var(--secondary-soft); border-radius: 999px; font-size: 11px; font-weight: 700; white-space: nowrap; }
+.cloud-video-shelf { background: #f6f3ed; }
+.cloud-video-shelf > .sub { margin-top: 4px; }
+.cloud-video-actions { display: flex; justify-content: flex-end; margin-top: 10px; }
+.cloud-video-list { display: grid; gap: 8px; margin-top: 14px; }
+.cloud-video-row { min-width: 0; display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 12px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
+.cloud-video-row > div:first-child { min-width: 0; display: grid; gap: 4px; }
+.cloud-video-row strong { overflow: hidden; color: var(--ink); font-size: 13px; text-overflow: ellipsis; white-space: nowrap; }
+.cloud-video-row small { color: var(--muted); font-size: 11px; }
+.cloud-video-row > div:last-child { display: flex; flex: 0 0 auto; gap: 6px; }
+.cloud-video-row .mini { min-height: 32px; padding: 6px 9px; font-size: 11px; }
+.cloud-video-row button:disabled { cursor: not-allowed; opacity: .5; }
 .profile-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; margin-top: 16px; }
 .profile-card { min-width: 0; display: flex; overflow: hidden; background: var(--surface); border: 1px solid var(--line); border-radius: 13px; }
 .profile-card > img, .profile-card > .cover-placeholder { width: 82px; min-height: 124px; flex: 0 0 auto; object-fit: cover; }
@@ -219,6 +230,8 @@ progress::-moz-progress-bar { background: var(--secondary); border-radius: 99px;
   .anime-profile-info h3 { font-size: 17px; }
   .anime-progress-line { flex-direction: column; gap: 3px; }
   .profile-grid { grid-template-columns: 1fr; }
+  .cloud-video-row { align-items: flex-start; flex-direction: column; }
+  .cloud-video-row > div:last-child { flex-wrap: wrap; }
 }
 
 .site-footer { width: min(1200px, calc(100% - 40px)); margin: -36px auto 30px; padding: 0 4px; color: var(--muted); font-size: 13px; }
