@@ -107,6 +107,8 @@ dialog { width: min(560px, calc(100% - 32px)); max-height: 85vh; padding: 26px; 
 .terms-copy p { margin: 11px 0; color: var(--muted); font-size: 13px; line-height: 1.55; }
 .terms-accept { display: flex; align-items: flex-start; gap: 10px; margin-top: 20px; color: var(--ink); }
 .terms-accept input { width: 18px; height: 18px; margin: 2px 0 0; accent-color: var(--primary); }
+.w { cursor: pointer; user-select: none; }
+.w:hover { text-decoration: underline; text-underline-offset: 3px; }
 .w:focus-visible { outline: 3px solid rgba(200,61,66,.45); outline-offset: 2px; }
 dialog::backdrop { background: rgba(28,32,28,.5); backdrop-filter: blur(3px); }
 dialog input:not([type=file]):not([type=checkbox]) { width: 100%; margin: 14px 0; }
